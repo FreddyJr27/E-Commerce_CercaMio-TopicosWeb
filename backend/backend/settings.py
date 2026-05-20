@@ -46,7 +46,10 @@ INSTALLED_APPS = [
     'products',
     'corsheaders',
     'rest_framework',
+<<<<<<< HEAD
     'django_extensions',
+=======
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
     
 ]
 

@@ -68,6 +68,31 @@
     gap: 20px;
 }
 
+<<<<<<< HEAD
+=======
+.seller-rating {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 1px solid #eadff6;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #fff, #faf7ff);
+}
+
+.seller-rating p {
+    margin: 0 0 8px;
+    display: block;
+    white-space: normal;
+}
+
+.seller-rating__stars {
+    margin-bottom: 8px;
+}
+
+.seller-vote-button {
+    margin-top: 10px;
+}
+
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 .buy-button,
 .review-button {
     padding: 12px 25px;
@@ -162,7 +187,11 @@
     background-color: white;
     padding: 30px;
     border-radius: 8px;
+<<<<<<< HEAD
     width: 500px;
+=======
+    width: min(520px, calc(100vw - 32px));
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
     text-align: left;
     position: relative;
 }
@@ -281,6 +310,23 @@ textarea, input[type="number"] {
     transform: translateY(-1px);
 }
 
+<<<<<<< HEAD
+=======
+.boton-ventana--secondary {
+    background-color: #8f8f8f;
+}
+
+.boton-ventana--secondary:hover {
+    background-color: #777;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 .boton-ventana:active {
     transform: translateY(0);
 }

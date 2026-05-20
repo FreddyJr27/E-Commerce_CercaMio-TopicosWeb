@@ -44,8 +44,12 @@ const RegistroUsuario = () => {
     fecha_nacimiento: '',
     password: '',
     confirmPassword: '',
+<<<<<<< HEAD
     telefono: '',
     valoracion: ''
+=======
+    telefono: ''
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
   });
 
   // Manejar cambios en los inputs
@@ -124,7 +128,10 @@ const RegistroUsuario = () => {
       direccion: formData.direccion,
       fecha_nacimiento: formData.fecha_nacimiento,
       password: formData.password,
+<<<<<<< HEAD
       valoracion: formData.valoracion === '' ? null : Number(formData.valoracion),
+=======
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
     };
 
     try {

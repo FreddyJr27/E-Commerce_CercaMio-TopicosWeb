@@ -15,14 +15,39 @@ function Navbar() {
   // Verificar si hay un usuario almacenado en el localStorage
   useEffect(() => {
     const storedUser = localStorage.getItem('user'); // Obtiene el objeto completo del localStorage
+<<<<<<< HEAD
     if (storedUser) {
       setUser(JSON.parse(storedUser)); // Parsea y establece el objeto del usuario
+=======
+    let parsedUser = null;
+    if (storedUser) {
+      parsedUser = JSON.parse(storedUser);
+      setUser(parsedUser); // Parsea y establece el objeto del usuario
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
     }
     const storedAvatar = localStorage.getItem('userAvatar');
     if (storedAvatar) {
       setAvatar(storedAvatar);
     }
 
+<<<<<<< HEAD
+=======
+    const fetchUserAvatar = async () => {
+      if (!parsedUser?.id || storedAvatar) {
+        return;
+      }
+
+      try {
+        const response = await axios.get(`/api/usuarios/${parsedUser.id}/`);
+        if (response.data?.avatar) {
+          setAvatar(response.data.avatar);
+        }
+      } catch (error) {
+        console.error('Error al cargar avatar de usuario:', error);
+      }
+    };
+
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
     const fetchProductos = async () => {
       try {
         const response = await axios.get('/api/productos/');
@@ -33,6 +58,10 @@ function Navbar() {
     };
 
     fetchProductos();
+<<<<<<< HEAD
+=======
+    fetchUserAvatar();
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
   }, []);
 
   // Función para manejar el clic en el botón de iniciar sesión
@@ -135,9 +164,13 @@ function Navbar() {
         )}
       </div>
       <ul className="nav-links">
+<<<<<<< HEAD
         <li>
           <a href="#services">Servicios</a>
         </li>
+=======
+      
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
         <li>
           {user ? (
             <div className="user-container">

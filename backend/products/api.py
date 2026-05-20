@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 from .models import Producto, Categoria, Resena, Dimensiones, Usuario
+=======
+from .models import Producto, Categoria, Resena, Dimensiones, Usuario, HistorialVenta
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 from rest_framework import viewsets, permissions, status
 from .serializers import (
     ProductoSerializer,
@@ -6,6 +10,10 @@ from .serializers import (
     ResenaSerializer,
     DimensionesSerializer,
     UsuarioSerializer,
+<<<<<<< HEAD
+=======
+    HistorialVentaSerializer,
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 )
 from django.contrib.auth.hashers import check_password
 from django.contrib.auth import authenticate
@@ -69,6 +77,15 @@ class UsuarioViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.AllowAny]
     serializer_class = UsuarioSerializer
 
+<<<<<<< HEAD
+=======
+
+class HistorialVentaViewSet(viewsets.ModelViewSet):
+    queryset = HistorialVenta.objects.select_related('usuario').all().order_by('-creado_en')
+    permission_classes = [permissions.AllowAny]
+    serializer_class = HistorialVentaSerializer
+
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
     @action(detail=False, methods=['post'], url_path='login')
     def login(self, request):
         """

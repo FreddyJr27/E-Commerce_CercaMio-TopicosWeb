@@ -8,6 +8,7 @@ const apiClient = axios.create({
     }
 });
 
+<<<<<<< HEAD
 export const pedidosApi = {
   listarPorVendedor: (vendedorId) =>
     apiClient.get('/api/pedidos/', { params: { vendedor_id: vendedorId } }),
@@ -18,4 +19,6 @@ export const pedidosApi = {
     apiClient.get('/api/pedidos/', { params: { comprador_id: compradorId } }),
 };
 
+=======
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 export default apiClient;

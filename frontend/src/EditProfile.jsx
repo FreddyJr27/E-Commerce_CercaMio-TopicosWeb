@@ -12,7 +12,11 @@ function EditProfile() {
         email: '',
         telefono: '',
         direccion: '',
+<<<<<<< HEAD
         valoracion: '',
+=======
+        avatar: '',
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
         password: '' // Se agrega el campo para la contraseña
     });
     const [initialProfile, setInitialProfile] = useState(null);
@@ -64,6 +68,12 @@ function EditProfile() {
 
             try {
                 const response = await axios.get(`/api/usuarios/${userId}/`); // Usamos axios.get
+<<<<<<< HEAD
+=======
+                const avatarValue = response.data.avatar || storedAvatar;
+                setAvatarPreview(avatarValue);
+                setInitialAvatar(avatarValue);
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
                 setProfileData({
                     username: response.data.username,
                     first_name: response.data.first_name,
@@ -71,7 +81,11 @@ function EditProfile() {
                     email: response.data.email,
                     telefono: response.data.telefono,
                     direccion: response.data.direccion,
+<<<<<<< HEAD
                     valoracion: response.data.valoracion ?? '',
+=======
+                    avatar: avatarValue,
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
                     password: '' // No llenamos la contraseña al obtener los datos
                 });
                 setInitialProfile({
@@ -81,7 +95,11 @@ function EditProfile() {
                     email: response.data.email,
                     telefono: response.data.telefono,
                     direccion: response.data.direccion,
+<<<<<<< HEAD
                     valoracion: response.data.valoracion ?? '',
+=======
+                    avatar: avatarValue,
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
                     password: ''
                 });
                 setLoading(false);
@@ -111,6 +129,10 @@ function EditProfile() {
         const reader = new FileReader();
         reader.onload = () => {
             if (typeof reader.result === 'string') {
+<<<<<<< HEAD
+=======
+                setProfileData({ ...profileData, avatar: reader.result });
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
                 setAvatarPreview(reader.result);
             }
         };
@@ -164,6 +186,7 @@ function EditProfile() {
         if (profileData.password && profileData.password.length < 8) {
             errors.push('Contrasena muy corta: minimo 8 caracteres.');
         }
+<<<<<<< HEAD
         const ratingValue = profileData.valoracion === '' ? null : Number(profileData.valoracion);
         if (
             profileData.valoracion !== '' &&
@@ -171,6 +194,8 @@ function EditProfile() {
         ) {
             errors.push('Valoracion invalida: debe estar entre 0 y 5.');
         }
+=======
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 
         if (errors.length > 0) {
             alert(errors.join('\n'));
@@ -179,11 +204,15 @@ function EditProfile() {
 
         // Si la contraseña está vacía, no la incluimos en los datos a enviar
         const { password, ...profileWithoutPassword } = profileData;
+<<<<<<< HEAD
         const payloadWithoutPassword = {
             ...profileWithoutPassword,
             valoracion: profileData.valoracion === '' ? null : Number(profileData.valoracion),
         };
         const dataToUpdate = password ? { ...payloadWithoutPassword, password } : payloadWithoutPassword;
+=======
+        const dataToUpdate = password ? { ...profileWithoutPassword, password } : profileWithoutPassword;
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 
         console.log('Datos enviados:', dataToUpdate); // Verifica los datos enviados
 
@@ -350,6 +379,7 @@ function EditProfile() {
                         </div>
 
                         <div className="edit-profile-field edit-profile-field--full">
+<<<<<<< HEAD
                             <label className="edit-profile-label">Valoracion del vendedor (0 a 5)</label>
                             <input
                                 className="edit-profile-input"
@@ -365,6 +395,8 @@ function EditProfile() {
                         </div>
 
                         <div className="edit-profile-field edit-profile-field--full">
+=======
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
                             <label className="edit-profile-label">Nueva contrasena (opcional)</label>
                             <input
                                 className="edit-profile-input"

@@ -1,6 +1,10 @@
 from rest_framework import routers
 from django.urls import path, include
+<<<<<<< HEAD
 from .views import ProductoViewSet, CategoriaViewSet, ResenaViewSet, DimensionesViewSet, UsuarioViewSet, PedidoViewSet, ProductoResenasAPIView
+=======
+from .views import ProductoViewSet, CategoriaViewSet, ResenaViewSet, DimensionesViewSet, UsuarioViewSet, HistorialVentaViewSet, ProductoResenasAPIView
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 
 # Instancia del router
 router = routers.DefaultRouter()
@@ -11,7 +15,11 @@ router.register('api/categorias', CategoriaViewSet, basename='categoria')
 router.register('api/resenas', ResenaViewSet, basename='resena')
 router.register('api/dimensiones', DimensionesViewSet, basename='dimensiones')
 router.register('api/usuarios', UsuarioViewSet, basename='usuario')
+<<<<<<< HEAD
 router.register('api/pedidos', PedidoViewSet, basename='pedido')
+=======
+router.register('api/historial-ventas', HistorialVentaViewSet, basename='historialventa')
+>>>>>>> 759cc207f2d847e43061831f4eb6541d61c5f595
 
 # Incluimos las rutas generadas
 urlpatterns = [
