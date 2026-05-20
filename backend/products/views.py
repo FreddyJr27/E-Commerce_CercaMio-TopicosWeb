@@ -78,6 +78,36 @@ class HistorialVentaViewSet(viewsets.ModelViewSet):
 
         return queryset
 
+    def perform_update(self, serializer):
+        from rest_framework.exceptions import ValidationError
+        
+        instance = self.get_object()
+        estado_anterior = instance.estado
+        
+        # Guardamos la actualización (como cantidad o estado)
+        venta_actualizada = serializer.save()
+
+        # Verificamos si cambió a "aceptada"
+        if estado_anterior != "aceptada" and venta_actualizada.estado == "aceptada":
+            try:
+                # Buscamos el producto por su título (ya que se guarda como texto)
+                producto_obj = Producto.objects.get(titulo=venta_actualizada.producto)
+                
+                # Descontar el stock
+                if producto_obj.stock >= venta_actualizada.cantidad:
+                    producto_obj.stock -= venta_actualizada.cantidad
+                    producto_obj.save()
+                else:
+                    # Revertimos a estado anterior si no hay stock
+                    venta_actualizada.estado = estado_anterior
+                    venta_actualizada.save()
+                    raise ValidationError(
+                        {'error': f"Stock insuficiente. Solo quedan {producto_obj.stock} unidades."}
+                    )
+            except Producto.DoesNotExist:
+                # Si el producto se eliminó o cambió de nombre y ya no existe
+                pass
+
 
 class ProductoResenasAPIView(APIView):
     """Vista para obtener las reseñas asociadas a un producto."""

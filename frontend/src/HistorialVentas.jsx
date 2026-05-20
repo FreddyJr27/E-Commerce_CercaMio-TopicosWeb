@@ -110,10 +110,13 @@ function HistorialVentas() {
   };
 
   const handleEstadoChange = (ventaId, nuevoEstado) => {
+    const ventaActual = ventasEnProceso.find(v => v.id === ventaId);
+    
     const updateVenta = async () => {
       try {
         const response = await axios.patch(`/api/historial-ventas/${ventaId}/`, {
           estado: nuevoEstado,
+          cantidad: ventaActual.cantidad
         });
 
         const ventaActualizada = response.data;
@@ -121,7 +124,8 @@ function HistorialVentas() {
         setHistorialVentas((prev) => [ventaActualizada, ...prev]);
       } catch (error) {
         console.error('Error al actualizar la venta:', error);
-        alert('No se pudo actualizar la venta.');
+        const mensajeError = error.response?.data?.error || 'No se pudo actualizar la venta.';
+        alert(mensajeError);
       }
     };
 
