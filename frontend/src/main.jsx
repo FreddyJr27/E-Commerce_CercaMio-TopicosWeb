@@ -9,6 +9,7 @@ import CategoriaPage from './CategoriaPage'; // Página para mostrar productos p
 import ProductoPage from './ProductoPage'; // Nueva página para mostrar detalles del producto
 import EditProfile from './EditProfile'; // Componente para editar el perfil del usuario
 import HistorialVentas from './HistorialVentas';
+import MisProductos from './MisProductos';
 
 // Configuración de rutas
 const router = createBrowserRouter([
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
     {
         path: '/historial-ventas',
         element: <HistorialVentas />,
+    },
+    {
+        path: '/mis-productos',
+        element: <MisProductos />,
     },
 ]);
 

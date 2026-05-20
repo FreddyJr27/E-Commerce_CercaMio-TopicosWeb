@@ -78,6 +78,11 @@ function Navbar() {
     setSearchVisible(false);
     setMenuVisible(false);
   };
+  const handleMisProductosClick = () => {
+    navigate('/mis-productos');
+    setSearchVisible(false);
+    setMenuVisible(false);
+  };
   // Función para alternar la visibilidad del menú desplegable
   const handleUserCircleClick = () => {
     setMenuVisible(!menuVisible); // Alterna la visibilidad del menú
@@ -171,6 +176,7 @@ function Navbar() {
                   <ul>
                     <li onClick={handlePerfilClick}>Perfil</li>
                     <li onClick={handleSalesHistoryClick}>Historial de ventas</li>
+                    <li onClick={handleMisProductosClick}>Mis Productos</li>
                     <li onClick={handleRegisterProductClick}>Añadir Producto</li>
                     <li onClick={handleLogout}>Salir</li>
                   </ul>

@@ -216,7 +216,7 @@ const ProductoPage = () => {
                             <h1>{producto.titulo}</h1>
                             <p>{producto.descripcion}</p>
                             <p><strong>Precio:</strong> ${producto.precio}</p>
-                            <p><strong>Descuento:</strong> ${producto.descuento}</p>
+                            <p><strong>Descuento:</strong> {producto.descuento}%</p>
                             <p><strong>Marca:</strong> {producto.marca}</p>
                             <p><strong>Stock:</strong> {producto.stock} unidades</p>
                             <div>

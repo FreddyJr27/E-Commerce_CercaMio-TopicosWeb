@@ -37,17 +37,29 @@ class ProductoResenaSerializer(serializers.ModelSerializer):
 
 class HistorialVentaSerializer(serializers.ModelSerializer):
     usuario_username = serializers.CharField(source='usuario.username', read_only=True)
+    precio_unitario = serializers.SerializerMethodField()
 
     class Meta:
         model = HistorialVenta
         fields = [
             'id', 'codigo', 'usuario', 'usuario_username', 'cliente', 'producto',
-            'cantidad', 'monto', 'estado', 'fecha', 'creado_en', 'actualizado_en'
+            'cantidad', 'monto', 'estado', 'fecha', 'creado_en', 'actualizado_en', 'precio_unitario'
         ]
         extra_kwargs = {
             'usuario': {'required': True},
             'estado': {'required': False},
         }
+
+    def get_precio_unitario(self, obj):
+        try:
+            producto = Producto.objects.get(titulo=obj.producto)
+            return float(producto.precio)
+        except Producto.DoesNotExist:
+            # Si el producto fue eliminado o cambió de nombre, tratar de calcular
+            # el precio original a partir del monto/cantidad si es posible
+            if obj.cantidad and obj.cantidad > 0:
+                return float(obj.monto / obj.cantidad)
+            return 0.0
 
 class ProductoSerializer(serializers.ModelSerializer):
     categoria_id = serializers.PrimaryKeyRelatedField(

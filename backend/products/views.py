@@ -20,6 +20,13 @@ class ProductoViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.AllowAny]
     serializer_class = ProductoSerializer
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        usuario_id = self.request.query_params.get('usuario')
+        if usuario_id:
+            queryset = queryset.filter(usuario_id=usuario_id)
+        return queryset
+
 
 class CategoriaViewSet(viewsets.ModelViewSet):
     queryset = Categoria.objects.all()
@@ -83,9 +90,25 @@ class HistorialVentaViewSet(viewsets.ModelViewSet):
         
         instance = self.get_object()
         estado_anterior = instance.estado
+        cantidad_anterior = instance.cantidad
         
-        # Guardamos la actualización (como cantidad o estado)
+        # Validar y actualizar venta
         venta_actualizada = serializer.save()
+
+        # Si cambió la cantidad pero NO estamos aceptando la orden aún,
+        # recalcular el monto total basado en la nueva cantidad y el precio del producto
+        if venta_actualizada.cantidad != cantidad_anterior:
+            try:
+                producto_obj = Producto.objects.get(titulo=venta_actualizada.producto)
+                venta_actualizada.monto = producto_obj.precio * venta_actualizada.cantidad
+                venta_actualizada.save()
+            except Producto.DoesNotExist:
+                # Si no encuentra el producto, calcula el precio unitario anterior
+                # y lo multiplica por la nueva cantidad
+                if cantidad_anterior > 0:
+                    precio_unitario = instance.monto / cantidad_anterior
+                    venta_actualizada.monto = precio_unitario * venta_actualizada.cantidad
+                    venta_actualizada.save()
 
         # Verificamos si cambió a "aceptada"
         if estado_anterior != "aceptada" and venta_actualizada.estado == "aceptada":

@@ -56,9 +56,10 @@
     font-size: 1.1rem;
     color: #333;
     margin: 5px 0;
-    display: inline-block; /* Hace que los párrafos estén uno al lado del otro */
-    margin-right: 30px; /* Espacio entre los párrafos */
-    white-space: nowrap; /* Evita que los párrafos se rompan */
+    display: block; /* Cambio de inline-block a block para que ocupen todo el ancho y bajen solos */
+    margin-right: 0; 
+    white-space: normal; /* Cambio de nowrap a normal para que el texto haga salto de línea */
+    word-wrap: break-word; /* Asegura que palabras largas bajen */
 }
 
 /* Estilo para los botones de compra y reseña */

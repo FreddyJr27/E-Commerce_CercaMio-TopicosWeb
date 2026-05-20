@@ -100,11 +100,21 @@ function HistorialVentas() {
     fetchVentas();
   }, []);
 
-  const handleCantidadChange = (ventaId, cantidad) => {
+  const handleCantidadChange = (ventaId, cantidad, precioUnitario) => {
     const cantidadNormalizada = Math.max(1, Number(cantidad) || 1);
+    
+    // Si tenemos el precio unitario, calculamos el nuevo monto en frontend de una vez para mostrarlo
+    const nuevoMonto = precioUnitario ? (precioUnitario * cantidadNormalizada) : null;
+    
     setVentasEnProceso((prev) =>
       prev.map((venta) =>
-        venta.id === ventaId ? { ...venta, cantidad: cantidadNormalizada } : venta
+        venta.id === ventaId 
+          ? { 
+              ...venta, 
+              cantidad: cantidadNormalizada,
+              ...(nuevoMonto !== null && { monto: nuevoMonto }) 
+            } 
+          : venta
       )
     );
   };
@@ -172,7 +182,7 @@ function HistorialVentas() {
                           className="sales-input"
                           value={venta.cantidad}
                           onChange={(event) =>
-                            handleCantidadChange(venta.id, event.target.value)
+                            handleCantidadChange(venta.id, event.target.value, venta.precio_unitario)
                           }
                         />
                       </td>
